@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Heritage &amp; GI Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy-deep: #24050B;
+      --burgundy: #3B0A14;
+      --charcoal: #141112;
+      --gold: #D4AF37;
+      --gold-light: #F3D77F;
+      --gold-dark: #9C7A19;
+      --ivory: #FAF3E0;
+      --parchment: #EFE2C6;
+      --correct-bg: rgba(20, 108, 67, 0.35);
+      --correct-border: #34D399;
+      --wrong-bg: rgba(153, 27, 27, 0.42);
+      --wrong-border: #F87171;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      color: var(--ivory);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 50% 100%, rgba(59, 10, 20, 0.85) 0%, transparent 60%),
+        linear-gradient(160deg, var(--burgundy) 0%, var(--burgundy-deep) 48%, var(--charcoal) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px 36px;
+      overflow-x: hidden;
+    }
+
+    .font-royal-display {
+      font-family: "Cinzel Decorative", "Cinzel", Georgia, serif;
+    }
+
+    .font-royal {
+      font-family: "Cinzel", Georgia, serif;
+    }
+
+    .royal-frame {
+      width: 100%;
+      max-width: 820px;
+      background: linear-gradient(180deg, rgba(59, 10, 20, 0.95) 0%, rgba(20, 17, 18, 0.97) 100%);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(212, 175, 55, 0.14);
+    }
+
+    .royal-inner {
+      position: relative;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 28px 24px;
+      background: rgba(20, 10, 13, 0.52);
+    }
+
+    .corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: var(--gold-light);
+      border-style: solid;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+    .corner-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+    .corner-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+    .corner-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+    .corner-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-gold {
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--burgundy-deep);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      border: 1px solid var(--gold-light);
+      border-radius: 9999px;
+      padding: 13px 34px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.42);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      border-radius: 9999px;
+      padding: 11px 24px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .count-pill {
+      background: rgba(250, 243, 224, 0.04);
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--ivory);
+    }
+    .count-pill:hover {
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      transform: translateY(-2px);
+    }
+    .count-pill.selected {
+      border-color: var(--gold-light);
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.28), rgba(156, 122, 25, 0.16));
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.28);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(250, 243, 224, 0.04);
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      color: var(--ivory);
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      transform: translateX(4px);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.25);
+    }
+    .option-btn.correct .opt-letter {
+      background: var(--correct-border);
+      border-color: var(--correct-border);
+      color: #06281E;
+    }
+
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      box-shadow: 0 0 16px rgba(248, 113, 113, 0.25);
+    }
+    .option-btn.wrong .opt-letter {
+      background: var(--wrong-border);
+      border-color: var(--wrong-border);
+      color: #2B0808;
+    }
+
+    .parchment-box {
+      background: linear-gradient(135deg, rgba(239, 226, 198, 0.16), rgba(212, 175, 55, 0.08));
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      color: var(--parchment);
+    }
+
+    .review-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .review-list::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.45);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="royal-frame">
+    <div class="royal-inner">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <!-- Visible fallback error box -->
+      <div id="error-box" class="hidden mb-4 rounded-xl border border-red-400 bg-red-950/70 p-4 text-sm text-red-100" role="alert">
+        <strong class="font-royal uppercase tracking-wide text-red-300">Notice:</strong>
+        <span id="error-text"></span>
+      </div>
+
+      <!-- SCREEN 1: START SCREEN -->
+      <section id="start-screen">
+        <div class="mb-3 flex justify-center">
+          <svg class="h-14 w-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 6L38 18L50 12L44 26L56 30L42 36L46 48L32 42L18 48L22 36L8 30L20 26L14 12L26 18L32 6Z" stroke="#F3D77F" stroke-width="2" fill="rgba(212,175,55,0.22)" />
+            <circle cx="32" cy="30" r="7" fill="#D4AF37" stroke="#F3D77F" stroke-width="1.5" />
+            <path d="M18 54H46" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M22 50H42" stroke="#F3D77F" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h1 class="font-royal-display gold-text text-center text-2xl font-black leading-tight sm:text-4xl">
+          India Heritage &amp; GI Quiz
+        </h1>
+        <p class="font-royal mt-2 text-center text-xs uppercase tracking-widest text-[#D8C8AA] sm:text-sm">
+          GI Foodstuffs &bull; UNESCO Heritage &bull; Quiz Bank
+        </p>
+
+        <div class="mx-auto my-6 max-w-xl rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/10 px-4 py-2 text-center text-xs font-semibold text-[#F3D77F] sm:text-sm">
+          Equal 1:1:1 Split &bull; Pure Random Shuffle Every Round &bull; No History Saved
+        </div>
+
+        <p class="font-royal mb-4 text-center text-sm tracking-wider text-[#FAF3E0]">
+          Choose Question Count
+        </p>
+
+        <div class="mb-7 grid grid-cols-1 gap-3 sm:grid-cols-3" id="count-selector">
+          <button type="button" class="count-pill selected" data-count="10" aria-pressed="true">
+            <div class="font-royal-display text-3xl font-black text-[#F3D77F]">10</div>
+            <div class="mt-1 text-sm font-semibold">Questions</div>
+            <div class="mt-2 text-xs text-[#D8C8AA]">4 GI &bull; 3 Heritage &bull; 3 Bank</div>
+          </button>
+
+          <button type="button" class="count-pill" data-count="15" aria-pressed="false">
+            <div class="font-royal-display text-3xl font-black text-[#F3D77F]">15</div>
+            <div class="mt-1 text-sm font-semibold">Questions</div>
+            <div class="mt-2 text-xs text-[#D8C8AA]">5 GI &bull; 5 Heritage &bull; 5 Bank</div>
+          </button>
+
+          <button type="button" class="count-pill" data-count="20" aria-pressed="false">
+            <div class="font-royal-display text-3xl font-black text-[#F3D77F]">20</div>
+            <div class="mt-1 text-sm font-semibold">Questions</div>
+            <div class="mt-2 text-xs text-[#D8C8AA]">7 GI &bull; 7 Heritage &bull; 6 Bank</div>
+          </button>
+        </div>
+
+        <div class="flex justify-center">
+          <button type="button" id="start-btn" class="btn-gold w-full sm:w-auto">Start Quiz</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: QUIZ SCREEN -->
+      <section id="quiz-screen" class="hidden">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="font-royal text-sm font-bold text-[#F3D77F] sm:text-base" id="q-counter">
+            Question 1 of 10
+          </div>
+          <div class="font-royal rounded-md bg-gradient-to-r from-[#F3D77F] to-[#D4AF37] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#24050B]" id="category-badge">
+            GI Foodstuffs
+          </div>
+          <div class="rounded-full border border-[#D4AF37]/60 bg-[#D4AF37]/15 px-3 py-1 text-xs font-bold text-[#F3D77F] sm:text-sm" id="live-score">
+            Score: 0
+          </div>
+        </div>
+
+        <div class="mb-5 h-2 w-full overflow-hidden rounded-full border border-[#D4AF37]/30 bg-[#FAF3E0]/10">
+          <div id="progress-fill" class="h-full w-0 bg-gradient-to-r from-[#9C7A19] via-[#D4AF37] to-[#F3D77F] transition-all duration-300"></div>
+        </div>
+
+        <div class="mb-5 rounded-xl border border-[#D4AF37]/35 bg-[#FAF3E0]/5 p-5">
+          <p id="question-text" class="text-base font-semibold leading-relaxed text-[#FAF3E0] sm:text-lg"></p>
+        </div>
+
+        <div id="options-list" class="mb-5 flex flex-col gap-3"></div>
+
+        <div id="explanation-box" class="parchment-box mb-5 hidden">
+          <div class="font-royal mb-1 text-xs font-bold uppercase tracking-wider text-[#F3D77F]">Royal Note</div>
+          <p id="exp-text" class="text-sm leading-relaxed"></p>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" id="next-btn" class="btn-gold hidden w-full sm:w-auto">Next Question</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: RESULTS SCREEN -->
+      <section id="result-screen" class="hidden">
+        <div class="mb-6 text-center">
+          <div id="verdict-title" class="font-royal-display mb-4 text-2xl text-[#F3D77F] sm:text-3xl">
+            Royal Scholar
+          </div>
+          <div class="mx-auto flex h-32 w-32 flex-col items-center justify-center rounded-full border-[3px] border-[#D4AF37] bg-[#141112]/80 shadow-[0_0_28px_rgba(212,175,55,0.28)]">
+            <div id="score-circle-num" class="font-royal text-3xl font-bold text-[#FAF3E0]">0/10</div>
+            <div id="score-circle-pct" class="mt-1 text-sm font-bold text-[#F3D77F]">0%</div>
+          </div>
+        </div>
+
+        <div id="breakdown-grid" class="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3"></div>
+
+        <div class="my-5 h-px bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-55"></div>
+
+        <h2 class="font-royal mb-3 text-base font-bold text-[#F3D77F]">Answer Review</h2>
+        <div id="review-list" class="review-list mb-6 flex max-h-80 flex-col gap-3 overflow-y-auto pr-1"></div>
+
+        <div class="flex flex-col justify-center gap-3 sm:flex-row">
+          <button type="button" id="play-again-btn" class="btn-gold w-full sm:w-auto">Play Again</button>
+          <button type="button" id="home-btn" class="btn-outline w-full sm:w-auto">Back to Home</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+         QUESTION POOL 1: AK: GI Foodstuffs (JSON-safe double-quoted literals)
+      ------------------------------------------------------------------- */
+      const POOL_GI = [
+        { category: "GI Foodstuffs", q: "Which product became India's very first GI-tagged product in 2004-05?", options: ["Darjeeling Tea", "Kangra Tea", "Malabar Pepper", "Basmati Rice"], ans: 0, exp: "Darjeeling Tea received India's first GI tag in 2004-05." },
+        { category: "GI Foodstuffs", q: "In which city is India's GI Registry based, operating under the DPIIT?", options: ["Chennai", "New Delhi", "Kolkata", "Mumbai"], ans: 0, exp: "The GI Registry is based in Chennai." },
+        { category: "GI Foodstuffs", q: "For how many years does a GI tag remain valid before renewal?", options: ["10 years", "5 years", "15 years", "20 years"], ans: 0, exp: "A GI tag remains valid for 10 years and can be renewed indefinitely." },
+        { category: "GI Foodstuffs", q: "Dharwad Pedha (2008-09), a caramelized milk-fudge sweet, originates from which state?", options: ["Karnataka", "Maharashtra", "Tamil Nadu", "Andhra Pradesh"], ans: 0, exp: "Dharwad Pedha is from Karnataka." },
+        { category: "GI Foodstuffs", q: "Bikaneri Bhujia (2010-11), a crispy moth-bean noodle snack, is from which state?", options: ["Rajasthan", "Gujarat", "Madhya Pradesh", "Uttar Pradesh"], ans: 0, exp: "Bikaneri Bhujia originates from Bikaner, Rajasthan." },
+        { category: "GI Foodstuffs", q: "Hyderabad Haleem (2010-11) is a GI-tagged slow-cooked stew from which state?", options: ["Telangana", "Andhra Pradesh", "Karnataka", "Maharashtra"], ans: 0, exp: "Hyderabad Haleem is registered to Telangana." },
+        { category: "GI Foodstuffs", q: "Central Travancore Jaggery (2010-11) is traditional dark sugarcane jaggery from which state?", options: ["Kerala", "Tamil Nadu", "Karnataka", "Goa"], ans: 0, exp: "It is made in central Kerala." },
+        { category: "GI Foodstuffs", q: "Kolhapur Jaggery (2013-14) is golden-brown chemical-free jaggery from which state?", options: ["Maharashtra", "Gujarat", "Karnataka", "Madhya Pradesh"], ans: 0, exp: "Kolhapur Jaggery is from Maharashtra." },
+        { category: "GI Foodstuffs", q: "Joynagar Moa (2014-15), made from Kanakchur puffed rice and date-palm jaggery, belongs to which state?", options: ["West Bengal", "Odisha", "Bihar", "Assam"], ans: 0, exp: "Joynagar Moa is from West Bengal." },
+        { category: "GI Foodstuffs", q: "Ratlami Sev (2014-15), spiced with clove and ajwain, is from which state?", options: ["Madhya Pradesh", "Rajasthan", "Gujarat", "Maharashtra"], ans: 0, exp: "Ratlami Sev is from Ratlam, Madhya Pradesh." },
+        { category: "GI Foodstuffs", q: "Bandar Laddu (2016-17) from Machilipatnam belongs to which state?", options: ["Andhra Pradesh", "Telangana", "Tamil Nadu", "Karnataka"], ans: 0, exp: "Bandar Laddu is a sweet from Andhra Pradesh." },
+        { category: "GI Foodstuffs", q: "Bardhaman Sitabhog (2016-17) and Bardhaman Mihidana (2016-17) belong to which state?", options: ["West Bengal", "Odisha", "Assam", "Tripura"], ans: 0, exp: "Both sweets are GI-tagged specialties of West Bengal." },
+        { category: "GI Foodstuffs", q: "Banglar Rasogolla (2017-18) is soft, spongy white chhena dumplings from which state?", options: ["West Bengal", "Odisha", "Bihar", "Jharkhand"], ans: 0, exp: "Banglar Rasogolla is registered to West Bengal." },
+        { category: "GI Foodstuffs", q: "Jhabua Kadaknath Black Chicken Meat (2018-19) is native to which state?", options: ["Madhya Pradesh", "Chhattisgarh", "Gujarat", "Rajasthan"], ans: 0, exp: "Kadaknath black chicken is native to Jhabua, Madhya Pradesh." },
+        { category: "GI Foodstuffs", q: "Silao Khaja (2018-19), a crisp layered flaky pastry from near Nalanda, belongs to which state?", options: ["Bihar", "Uttar Pradesh", "Jharkhand", "West Bengal"], ans: 0, exp: "Silao Khaja is from Bihar." },
+        { category: "GI Foodstuffs", q: "Odisha Rasagola (2019-20) is traditionally linked to temple traditions in which city?", options: ["Puri", "Konark", "Cuttack", "Rourkela"], ans: 0, exp: "Odisha Rasagola is linked to Puri's temple traditions." },
+        { category: "GI Foodstuffs", q: "Palani Panchamirtham (2019-20) is a thick sweet temple offering from which state?", options: ["Tamil Nadu", "Kerala", "Karnataka", "Andhra Pradesh"], ans: 0, exp: "Palani Panchamirtham is from Tamil Nadu." },
+        { category: "GI Foodstuffs", q: "Kovilpatti Kadalai Mittai (2019-20) is a crunchy peanut brittle from which state?", options: ["Tamil Nadu", "Kerala", "Andhra Pradesh", "Karnataka"], ans: 0, exp: "It is made in Tamil Nadu using Thamirabarani river water." },
+        { category: "GI Foodstuffs", q: "Morena Gajak (2022-23), hammered from roasted sesame seeds and jaggery, is from which state?", options: ["Madhya Pradesh", "Uttar Pradesh", "Rajasthan", "Haryana"], ans: 0, exp: "Morena Gajak is from Madhya Pradesh." },
+        { category: "GI Foodstuffs", q: "Ooty Varkey (2022-23) is a flaky baked tea-time biscuit from which hills?", options: ["Nilgiri hills", "Cardamom hills", "Aravalli hills", "Satpura hills"], ans: 0, exp: "Ooty Varkey comes from the Nilgiri hills in Tamil Nadu." },
+        { category: "GI Foodstuffs", q: "Hathras Hing (2022-23) is pungent, aromatic asafoetida resin processed in which state?", options: ["Uttar Pradesh", "Madhya Pradesh", "Rajasthan", "Bihar"], ans: 0, exp: "Hathras Hing is from Uttar Pradesh." },
+        { category: "GI Foodstuffs", q: "Atreyapuram Pootharekulu (2023-24), paper-thin rice-starch wafer sheets folded around jaggery, is from which state?", options: ["Andhra Pradesh", "Telangana", "Tamil Nadu", "Karnataka"], ans: 0, exp: "Atreyapuram Pootharekulu is from Andhra Pradesh." },
+        { category: "GI Foodstuffs", q: "Goan Bebinca (2023-24) is a multi-layered Indo-Portuguese pudding baked with coconut milk, eggs, and nutmeg. Which state?", options: ["Goa", "Kerala", "Maharashtra", "Karnataka"], ans: 0, exp: "Bebinca is a classic Goan dessert." },
+        { category: "GI Foodstuffs", q: "Udhampur Kaladi (2023-24) is a dense pan-seared artisanal Dogra cheese from which region?", options: ["Jammu and Kashmir", "Himachal Pradesh", "Uttarakhand", "Punjab"], ans: 0, exp: "Udhampur Kaladi is from Jammu and Kashmir." },
+        { category: "GI Foodstuffs", q: "Similipal Kai Chutney (2023-24), made from red weaver ants and spices, originates from which state?", options: ["Odisha", "Jharkhand", "Chhattisgarh", "West Bengal"], ans: 0, exp: "It is a tribal chutney from Mayurbhanj, Odisha." },
+        { category: "GI Foodstuffs", q: "Feni (2008-09), India's first GI-tagged heritage liquor distilled from cashew apple juice, is from which state?", options: ["Goa", "Maharashtra", "Kerala", "Karnataka"], ans: 0, exp: "Feni is Goa's heritage liquor." },
+        { category: "GI Foodstuffs", q: "Judima (2021-22) is a sweet herbal fermented rice wine brewed by the Dimasa tribe of which state?", options: ["Assam", "Meghalaya", "Nagaland", "Manipur"], ans: 0, exp: "Judima is brewed in Assam." },
+        { category: "GI Foodstuffs", q: "Bodo Jou Gwran (2024-25) is the strongest Bodo fermented rice beer from Assam with roughly what alcohol content?", options: ["16%", "5%", "25%", "40%"], ans: 0, exp: "Bodo Jou Gwran contains roughly 16% alcohol." },
+        { category: "GI Foodstuffs", q: "Naga Mircha (King Chilli, 2008-09) is prized for its fruity heat in which state?", options: ["Nagaland", "Manipur", "Mizoram", "Assam"], ans: 0, exp: "Naga Mircha is from Nagaland." },
+        { category: "GI Foodstuffs", q: "Kalanamak Rice (2013-14), an ancient black-husked aromatic rice nicknamed Buddha's Gift, is from which state?", options: ["Uttar Pradesh", "Bihar", "Uttarakhand", "Madhya Pradesh"], ans: 0, exp: "Kalanamak Rice is from Uttar Pradesh." },
+        { category: "GI Foodstuffs", q: "Chak-Hao (Black Rice, 2019-20) is a deep-purple glutinous rice registered to which states?", options: ["Manipur and Nagaland", "Assam and Meghalaya", "Kerala and Karnataka", "Bihar and Odisha"], ans: 0, exp: "Chak-Hao is registered to Manipur and Nagaland." },
+        { category: "GI Foodstuffs", q: "Kashmir Saffron (2020-21) is grown on the karewa highlands of which place?", options: ["Pampore", "Ramban", "Udhampur", "Anantnag"], ans: 0, exp: "Kashmir Saffron is grown on Pampore's karewa highlands." },
+        { category: "GI Foodstuffs", q: "Mithila Makhana (2022-23), popped fox nuts harvested from ponds, is from which state?", options: ["Bihar", "Uttar Pradesh", "West Bengal", "Jharkhand"], ans: 0, exp: "Mithila Makhana is from Bihar." },
+        { category: "GI Foodstuffs", q: "Lakadong Turmeric (2023-24), famous for its high curcumin content, is from which state?", options: ["Meghalaya", "Assam", "Sikkim", "Arunachal Pradesh"], ans: 0, exp: "Lakadong Turmeric is from Meghalaya." }
+      ];
+
+      /* -------------------------------------------------------------------
+         QUESTION POOL 2: AK: Indian Heritage (JSON-safe double-quoted literals)
+      ------------------------------------------------------------------- */
+      const POOL_HERITAGE = [
+        { category: "Indian Heritage", q: "As of 2026, how many total UNESCO World Heritage Sites does India have?", options: ["45", "42", "40", "38"], ans: 0, exp: "India has 45 UNESCO sites in 2026: 37 Cultural, 7 Natural, and 1 Mixed." },
+        { category: "Indian Heritage", q: "Which was India's 45th overall (and 37th cultural) UNESCO site, inscribed in July 2026?", options: ["Ancient Buddhist Site of Sarnath", "Moidams of the Ahom Dynasty", "Maratha Military Landscapes", "Santiniketan"], ans: 0, exp: "Sarnath in Uttar Pradesh was inscribed in July 2026." },
+        { category: "Indian Heritage", q: "Which four sites were India's very first UNESCO World Heritage Sites declared in 1983?", options: ["Ajanta, Ellora, Agra Fort, and Taj Mahal", "Hampi, Khajuraho, Goa, and Fatehpur Sikri", "Konark, Mahabalipuram, Sanchi, and Pattadakal", "Elephanta, Chola Temples, Red Fort, and Qutb Minar"], ans: 0, exp: "Ajanta Caves, Ellora Caves, Agra Fort, and Taj Mahal were declared in 1983." },
+        { category: "Indian Heritage", q: "Which massive single-rock temple is the centerpiece of the Ellora Caves (1983)?", options: ["Kailasa Temple", "Brihadisvara Temple", "Virupaksha Temple", "Shore Temple"], ans: 0, exp: "The Kailasa Temple at Ellora is carved from a single basalt rock." },
+        { category: "Indian Heritage", q: "Who designed the Taj Mahal (1983), built by Mughal Emperor Shah Jahan between 1631 and 1648?", options: ["Ustad Ahmad Lahori", "Frederick William Stevens", "Le Corbusier", "Mirak Mirza Ghiyas"], ans: 0, exp: "Ustad Ahmad Lahori designed the Taj Mahal." },
+        { category: "Indian Heritage", q: "The Sun Temple at Konark (1984) in Odisha was built as a colossal stone chariot by which king?", options: ["King Narasingha Deva I", "Emperor Ashoka", "Raja Raja Chola", "Sawai Jai Singh II"], ans: 0, exp: "Built in the 13th century by King Narasingha Deva I of the Eastern Ganga dynasty." },
+        { category: "Indian Heritage", q: "The Group of Monuments at Mahabalipuram (1984) in Tamil Nadu was built under which dynasty?", options: ["Pallava dynasty", "Chola dynasty", "Chalukya dynasty", "Rashtrakuta dynasty"], ans: 0, exp: "Mahabalipuram's Shore Temple and rock carvings were built by the Pallavas." },
+        { category: "Indian Heritage", q: "The Basilica of Bom Jesus, holding the remains of St. Francis Xavier, belongs to which UNESCO site?", options: ["Churches and Convents of Goa", "Elephanta Caves", "Chhatrapati Shivaji Terminus", "Champaner-Pavagadh"], ans: 0, exp: "It is part of the Churches and Convents of Goa (1986)." },
+        { category: "Indian Heritage", q: "The Khajuraho Group of Monuments (1986) in Madhya Pradesh was built under which dynasty?", options: ["Chandela dynasty", "Gupta dynasty", "Maurya dynasty", "Kakatiya dynasty"], ans: 0, exp: "Khajuraho's temples were built in the 10th-11th centuries under the Chandela dynasty." },
+        { category: "Indian Heritage", q: "The Group of Monuments at Hampi (1986) was the capital of which empire?", options: ["Vijayanagara Empire", "Rashtrakuta Empire", "Chola Empire", "Chalukya Empire"], ans: 0, exp: "Hampi was the 14th-16th century capital of the Vijayanagara Empire." },
+        { category: "Indian Heritage", q: "Fatehpur Sikri (1986) features the towering Buland Darwaza and was built by which Mughal Emperor?", options: ["Emperor Akbar", "Emperor Shah Jahan", "Emperor Humayun", "Emperor Babur"], ans: 0, exp: "Emperor Akbar built Fatehpur Sikri as his red sandstone capital." },
+        { category: "Indian Heritage", q: "The Group of Monuments at Pattadakal (1987) in Karnataka was built under which dynasty?", options: ["Chalukya dynasty", "Hoysala dynasty", "Pallava dynasty", "Pandya dynasty"], ans: 0, exp: "Pattadakal was built by the Chalukya dynasty in the 7th-8th centuries." },
+        { category: "Indian Heritage", q: "The towering three-headed Trimurti Shiva sculpture is the highlight of which UNESCO site (1987)?", options: ["Elephanta Caves", "Ajanta Caves", "Ellora Caves", "Bhimbetka"], ans: 0, exp: "Elephanta Caves in Mumbai Harbour is renowned for the Trimurti Shiva." },
+        { category: "Indian Heritage", q: "The Great Living Chola Temples (1987) include Brihadisvara at Thanjavur, Gangaikonda Cholapuram, and which temple at Darasuram?", options: ["Airavatesvara Temple", "Shore Temple", "Vitthala Temple", "Virupaksha Temple"], ans: 0, exp: "Airavatesvara Temple at Darasuram is the third Chola temple." },
+        { category: "Indian Heritage", q: "Who originally commissioned the Buddhist Monuments at Sanchi (1989) in the 3rd century BCE?", options: ["Mauryan Emperor Ashoka", "King Narasingha Deva I", "Gupta Emperor Kumaragupta", "Harshavardhana"], ans: 0, exp: "Emperor Ashoka commissioned the Great Stupa at Sanchi." },
+        { category: "Indian Heritage", q: "Which monument introduced the Persian-style charbagh (four-part garden) tomb to India?", options: ["Humayun's Tomb", "Taj Mahal", "Red Fort Complex", "Qutb Minar"], ans: 0, exp: "Humayun's Tomb (1993) introduced the charbagh style and inspired the Taj Mahal." },
+        { category: "Indian Heritage", q: "How tall is the Qutb Minar victory tower in Delhi (UNESCO 1993)?", options: ["72.5 meters", "50 meters", "60 meters", "88 meters"], ans: 0, exp: "Qutb Minar stands 72.5 meters tall." },
+        { category: "Indian Heritage", q: "Which three hill railways comprise the Mountain Railways of India UNESCO site?", options: ["Darjeeling, Nilgiri, and Kalka-Shimla", "Konkan, Matheran, and Kangra", "Darjeeling, Kangra, and Shimla", "Nilgiri, Matheran, and Ooty"], ans: 0, exp: "Darjeeling Himalayan (1999), Nilgiri Mountain (2005), and Kalka-Shimla (2008)." },
+        { category: "Indian Heritage", q: "The Mahabodhi Temple Complex (2002) at Bodh Gaya marks where the Buddha did what?", options: ["Attained enlightenment", "Delivered his first sermon", "Was born", "Passed away"], ans: 0, exp: "Siddhartha Gautama attained enlightenment under the Bodhi Tree there." },
+        { category: "Indian Heritage", q: "Who designed Chhatrapati Shivaji Terminus (2004), formerly Victoria Terminus, in Mumbai?", options: ["Frederick William Stevens", "Le Corbusier", "Ustad Ahmad Lahori", "Vidyadhar Bhattacharya"], ans: 0, exp: "Frederick William Stevens fused Victorian Gothic with Indian elements." },
+        { category: "Indian Heritage", q: "The Jantar Mantar in Jaipur (2010), featuring the world's largest stone sundial, was built by which ruler?", options: ["Sawai Jai Singh II", "Emperor Akbar", "Shah Jahan", "Rana Kumbha"], ans: 0, exp: "Built in the early 18th century by Rajput ruler Sawai Jai Singh II." },
+        { category: "Indian Heritage", q: "The Hill Forts of Rajasthan (2013) comprise how many massive Rajput forts?", options: ["Six", "Four", "Eight", "Twelve"], ans: 0, exp: "Chittorgarh, Kumbhalgarh, Ranthambore, Gagron, Amber, and Jaisalmer." },
+        { category: "Indian Heritage", q: "Rani-ki-Vav (the Queen's Stepwell, 2014) at Patan, Gujarat, was built during which dynasty?", options: ["Chaulukya dynasty", "Chandela dynasty", "Kakatiya dynasty", "Gupta dynasty"], ans: 0, exp: "Built in the 11th century along the Saraswati River." },
+        { category: "Indian Heritage", q: "Which UNESCO site in Sikkim is India's only Mixed World Heritage Site (2016)?", options: ["Khangchendzonga National Park", "Santiniketan", "Dholavira", "Sarnath"], ans: 0, exp: "It is revered in Tibetan Buddhism as a beyul (sacred hidden land)." },
+        { category: "Indian Heritage", q: "In which city is the Capitol Complex designed by Le Corbusier (2016)?", options: ["Chandigarh", "Ahmadabad", "Jaipur", "Mumbai"], ans: 0, exp: "Le Corbusier's Capitol Complex is located in Chandigarh." },
+        { category: "Indian Heritage", q: "Which city became India's first UNESCO World Heritage City in 2017?", options: ["Ahmadabad", "Jaipur", "Varanasi", "Agra"], ans: 0, exp: "Ahmadabad was founded in 1411 by Sultan Ahmad Shah I." },
+        { category: "Indian Heritage", q: "The Kakatiya Rudreshwara (Ramappa) Temple (2021) in Telangana is uniquely named after whom?", options: ["Its chief sculptor", "Its presiding deity", "The reigning king", "A nearby river"], ans: 0, exp: "It is named after its chief sculptor, Ramappa." },
+        { category: "Indian Heritage", q: "Dholavira (2021), a major Harappan city with desert water reservoirs, is located in which region?", options: ["Rann of Kutch, Gujarat", "Thar Desert, Rajasthan", "Punjab plains", "Sindh valley"], ans: 0, exp: "Dholavira is in the Rann of Kutch, Gujarat." },
+        { category: "Indian Heritage", q: "Who transformed Santiniketan (2023) in West Bengal into Visva-Bharati University in 1921?", options: ["Rabindranath Tagore", "Debendranath Tagore", "Swami Vivekananda", "Bankim Chandra Chatterjee"], ans: 0, exp: "Founded as an ashram by Debendranath Tagore and expanded by Rabindranath Tagore." },
+        { category: "Indian Heritage", q: "The Sacred Ensembles of the Hoysalas (2023) comprise temples at Belur, Halebidu, and which third place?", options: ["Somanathapura", "Pattadakal", "Hampi", "Badami"], ans: 0, exp: "All three temples were carved from soft soapstone." },
+        { category: "Indian Heritage", q: "Moidams - the Mound-Burial System of the Ahom Dynasty (2024) is located at Charaideo in which state?", options: ["Assam", "Arunachal Pradesh", "Meghalaya", "Tripura"], ans: 0, exp: "It is Northeast India's first cultural World Heritage Site." },
+        { category: "Indian Heritage", q: "Maratha Military Landscapes of India (2025) includes 11 forts in Maharashtra and Gingee Fort in which state?", options: ["Tamil Nadu", "Karnataka", "Goa", "Gujarat"], ans: 0, exp: "Gingee Fort is located in Tamil Nadu." }
+      ];
+
+      /* -------------------------------------------------------------------
+         QUESTION POOL 3: 1_Quiz_Question_bank (2).pdf (JSON-safe literals)
+      ------------------------------------------------------------------- */
+      const POOL_BANK = [
+        { category: "Quiz Bank", q: "What is the name of India's first international biosphere reserve?", options: ["Nilgiri Biosphere Reserve", "Sundarbans Biosphere Reserve", "Nanda Devi Biosphere Reserve", "Manas Biosphere Reserve"], ans: 0, exp: "Nilgiri Biosphere Reserve is India's first international biosphere reserve." },
+        { category: "Quiz Bank", q: "Hero Cycles, one of the largest makers of cycles in the world, began its journey from which town?", options: ["Ludhiana", "Jalandhar", "Amritsar", "Ambala"], ans: 0, exp: "Hero Cycles began in Ludhiana." },
+        { category: "Quiz Bank", q: "Which national park in the Western Ghats was created to protect its keystone species, the Nilgiri Tahr?", options: ["Mukurthi National Park", "Dachigam National Park", "Guru Ghasidas National Park", "Keibul Lamjao National Park"], ans: 0, exp: "Mukurthi National Park protects the Nilgiri Tahr." },
+        { category: "Quiz Bank", q: "Who was the accomplished eldest daughter of Emperor Shah Jahan under whose instruction Chandni Chowk was constructed?", options: ["Jahanara Begum", "Nur Jahan", "Mumtaz Mahal", "Roshanara Begum"], ans: 0, exp: "Chandni Chowk was constructed under the instruction of Jahanara Begum." },
+        { category: "Quiz Bank", q: "Which Indian author's debut novel Narcopolis was shortlisted for the 2012 Man Booker Prize?", options: ["Jeet Thayil", "Vikram Seth", "Aravind Adiga", "Amitav Ghosh"], ans: 0, exp: "Jeet Thayil wrote Narcopolis." },
+        { category: "Quiz Bank", q: "Which historic Shaiva pilgrimage site in Tripura hosts the annual Ashokastami Mela?", options: ["Unakoti", "Ujjayanta", "Neermahal", "Matabari"], ans: 0, exp: "Unakoti in Tripura dates back to the 7th-9th centuries." },
+        { category: "Quiz Bank", q: "The Lushai Hills are part of which mountain range in Mizoram?", options: ["Patkai", "Aravalli", "Vindhya", "Satpura"], ans: 0, exp: "The Lushai Hills are part of the Patkai range." },
+        { category: "Quiz Bank", q: "With which area would you associate the Umshiang Double-Decker living root bridge?", options: ["Cherrapunjee", "Mawlynnong", "Jowai", "Shillong"], ans: 0, exp: "The Umshiang Double-Decker Bridge is in Cherrapunjee." },
+        { category: "Quiz Bank", q: "Who won gold in the 800m at the 1966 Bangkok Asian Games and was the first Arjuna Award winner from Assam?", options: ["Bhogeshwar Baruah", "Dr. Talimeren Ao", "Neville D'Souza", "Milkha Singh"], ans: 0, exp: "Bhogeshwar Baruah won 800m gold at the 1966 Asian Games." },
+        { category: "Quiz Bank", q: "Who captained India in its first official football game and later became Director of Nagaland Health Services?", options: ["Dr. Talimeren Ao", "Neville D'Souza", "Bhogeshwar Baruah", "Bhaichung Bhutia"], ans: 0, exp: "Dr. Talimeren Ao captained India in its first official football match." },
+        { category: "Quiz Bank", q: "Who won a 2005 Whitley Award and founded the Agumbe Rainforest Research Station for studying king cobras?", options: ["Romulus Whitaker", "Salim Ali", "M. Krishnan", "Jim Corbett"], ans: 0, exp: "Romulus Whitaker founded the Agumbe Rainforest Research Station." },
+        { category: "Quiz Bank", q: "When buying CTC tea, what does CTC stand for?", options: ["Cutting, Tearing, Curling", "Crushing, Tasting, Curing", "Curing, Treating, Chilling", "Cleaning, Toasting, Cooling"], ans: 0, exp: "CTC stands for Cutting, Tearing, Curling." },
+        { category: "Quiz Bank", q: "Which region spanning West Bengal, Assam, and Arunachal foothills is the gateway of Bhutan to India?", options: ["Dooars", "Terai", "Sundarbans", "Kutch"], ans: 0, exp: "Dooars is the gateway of Bhutan to India." },
+        { category: "Quiz Bank", q: "In which Indian city is the National Research Centre for Grapes located?", options: ["Pune", "Nashik", "Nagpur", "Indore"], ans: 0, exp: "The National Research Centre for Grapes is in Pune." },
+        { category: "Quiz Bank", q: "What is the name of the ISRO-AAI venture that improves GPS accuracy for Indian domestic aviation?", options: ["GAGAN", "Cartosat", "INS Arihant", "NavIC"], ans: 0, exp: "GAGAN stands for GPS Aided Geo-Augmented Navigation." },
+        { category: "Quiz Bank", q: "In which year did the British lay down the 890 km MacMohan Line between India and China?", options: ["1914", "1905", "1921", "1947"], ans: 0, exp: "The MacMohan Line was laid down in 1914." },
+        { category: "Quiz Bank", q: "Which Sikh Guru founded Tarn Taran Sahib?", options: ["Guru Arjun Dev", "Guru Nanak Dev", "Guru Hargobind", "Guru Gobind Singh"], ans: 0, exp: "Guru Arjun Dev (the fifth Sikh Guru) founded Tarn Taran Sahib." },
+        { category: "Quiz Bank", q: "Who wrote the famous patriotic song Sarfaroshi ki Tamanna aaj hamare dil mein hain?", options: ["Ram Prasad Bismil", "Bhagat Singh", "Chandra Shekhar Azad", "Ashfaqulla Khan"], ans: 0, exp: "Ram Prasad Bismil penned Sarfaroshi ki Tamanna." },
+        { category: "Quiz Bank", q: "In which city in India would you find the historic Mehrangarh Fort?", options: ["Jodhpur", "Jaipur", "Udaipur", "Bikaner"], ans: 0, exp: "Mehrangarh Fort is located in Jodhpur." },
+        { category: "Quiz Bank", q: "Who was the first Indian Vice-President who did not become the President of India?", options: ["Gopal Swarup Pathak", "Dr. S. Radhakrishnan", "Zakir Hussain", "V.V. Giri"], ans: 0, exp: "Gopal Swarup Pathak (1969-1974) was the first VP not to become President." },
+        { category: "Quiz Bank", q: "Akal Takht, the seat of the supreme Sikh religious authority, was established by which Guru?", options: ["Guru Hargobind", "Guru Nanak Dev", "Guru Arjun Dev", "Guru Angad Dev"], ans: 0, exp: "Guru Hargobind (the sixth Sikh Guru) established the Akal Takht." },
+        { category: "Quiz Bank", q: "Where in the Andaman and Nicobar Islands is India's only active volcano located?", options: ["Barren Island", "Havelock Island", "Neil Island", "Ross Island"], ans: 0, exp: "Barren Island is India's only live volcano." },
+        { category: "Quiz Bank", q: "Who designed the modern symbol for the Indian rupee?", options: ["D. Udaya Kumar", "Atul S. Pande", "Pingali Venkayya", "Vidyadhar Bhattacharya"], ans: 0, exp: "D. Udaya Kumar designed the Indian rupee symbol." },
+        { category: "Quiz Bank", q: "What does the word Mohenjodaro literally mean?", options: ["Mound of the Dead", "City of Boiled Beans", "Land of Five Rivers", "Fort of Chandi"], ans: 0, exp: "Mohenjodaro translates to Mound of the Dead." },
+        { category: "Quiz Bank", q: "Who was the first Chief Election Commissioner of India, appointed in 1950?", options: ["Sukumar Sen", "R.K. Shanmukham Chetty", "Gopal Swarup Pathak", "Vikram Sarabhai"], ans: 0, exp: "Sukumar Sen became India's first Chief Election Commissioner in 1950." },
+        { category: "Quiz Bank", q: "Whose autobiography is titled The Fall of a Sparrow?", options: ["Dr. Salim Ali", "Jawaharlal Nehru", "Khushwant Singh", "Kuldip Nayar"], ans: 0, exp: "Ornithologist Dr. Salim Ali wrote The Fall of a Sparrow." },
+        { category: "Quiz Bank", q: "Which architect designed the Lotus Temple in Delhi?", options: ["Fariburz Sahba", "Le Corbusier", "Frederick William Stevens", "Edwin Lutyens"], ans: 0, exp: "Fariburz Sahba designed Delhi's Lotus Temple." },
+        { category: "Quiz Bank", q: "Which Indian city's name literally translates to The Town of Boiled Beans?", options: ["Bengaluru", "Chennai", "Hyderabad", "Pune"], ans: 0, exp: "Bengaluru means The Town of Boiled Beans." },
+        { category: "Quiz Bank", q: "Who designed the 1799 Hawa Mahal in Jaipur with its 953 jharokhas?", options: ["Lal Chand Ustad", "Vidyadhar Bhattacharya", "Mirak Mirza Ghiyas", "Ustad Ahmad Lahori"], ans: 0, exp: "Lal Chand Ustad designed the Hawa Mahal." },
+        { category: "Quiz Bank", q: "Which Sanskrit phrase is taken from the Mundaka Upanishad?", options: ["Satyameva Jayate", "Vande Mataram", "Sarfaroshi ki Tamanna", "Saare Jahan Se Accha"], ans: 0, exp: "Satyameva Jayate comes from the Mundaka Upanishad." },
+        { category: "Quiz Bank", q: "Which ancient Indian treatise by Bhaskara II contains the pearl necklace riddle?", options: ["Lilavati", "Panchatantra", "Hitopadesha", "Natya Shastra"], ans: 0, exp: "Lilavati by Bhaskara II contains the pearl necklace riddle." },
+        { category: "Quiz Bank", q: "Special Mahabharata Round: What was the name of Nakula's conch?", options: ["Sughosha", "Devadatta", "Panchajanya", "Anantavijaya"], ans: 0, exp: "Sughosha was Nakula's conch." },
+        { category: "Quiz Bank", q: "Special Mahabharata Round: Who wrote the famous modern Hindi play Andha Yug?", options: ["Dharmavir Bharati", "Munshi Premchand", "Jayashankar Prasad", "Bhisham Sahni"], ans: 0, exp: "Dharmavir Bharati wrote Andha Yug." }
+      ];
+
+      /* -------------------------------------------------------------------
+         PURE IN-MEMORY FISHER-YATES SHUFFLE (NO STORAGE / NO HISTORY)
+      ------------------------------------------------------------------- */
+      function shuffleArray(input) {
+        const arr = input.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = temp;
+        }
+        return arr;
+      }
+
+      function getSplitCounts(total) {
+        if (total === 15) return { gi: 5, heritage: 5, bank: 5 };
+        if (total === 20) return { gi: 7, heritage: 7, bank: 6 };
+        return { gi: 4, heritage: 3, bank: 3 };
+      }
+
+      function buildQuizRound(total) {
+        const split = getSplitCounts(total);
+        const giPick = shuffleArray(POOL_GI).slice(0, split.gi);
+        const heritagePick = shuffleArray(POOL_HERITAGE).slice(0, split.heritage);
+        const bankPick = shuffleArray(POOL_BANK).slice(0, split.bank);
+        const combined = shuffleArray(giPick.concat(heritagePick, bankPick));
+
+        return combined.map(function (item) {
+          const correctText = item.options[item.ans];
+          const shuffledOptions = shuffleArray(item.options);
+          return {
+            category: item.category,
+            q: item.q,
+            options: shuffledOptions,
+            correctText: correctText,
+            exp: item.exp
+          };
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         INITIALIZATION ON DOMContentLoaded
+      ------------------------------------------------------------------- */
+      document.addEventListener("DOMContentLoaded", function () {
+        const errorBox = document.getElementById("error-box");
+        const errorText = document.getElementById("error-text");
+
+        function showError(msg) {
+          if (errorBox && errorText) {
+            errorText.textContent = " " + msg;
+            errorBox.classList.remove("hidden");
+          }
+        }
+
+        function hideError() {
+          if (errorBox) {
+            errorBox.classList.add("hidden");
+          }
+        }
+
+        try {
+          const startScreen = document.getElementById("start-screen");
+          const quizScreen = document.getElementById("quiz-screen");
+          const resultScreen = document.getElementById("result-screen");
+
+          const countPills = document.querySelectorAll("#count-selector .count-pill");
+          const startBtn = document.getElementById("start-btn");
+          const nextBtn = document.getElementById("next-btn");
+          const playAgainBtn = document.getElementById("play-again-btn");
+          const homeBtn = document.getElementById("home-btn");
+
+          const qCounter = document.getElementById("q-counter");
+          const categoryBadge = document.getElementById("category-badge");
+          const liveScore = document.getElementById("live-score");
+          const progressFill = document.getElementById("progress-fill");
+          const questionText = document.getElementById("question-text");
+          const optionsList = document.getElementById("options-list");
+          const explanationBox = document.getElementById("explanation-box");
+          const expText = document.getElementById("exp-text");
+
+          const verdictTitle = document.getElementById("verdict-title");
+          const scoreCircleNum = document.getElementById("score-circle-num");
+          const scoreCirclePct = document.getElementById("score-circle-pct");
+          const breakdownGrid = document.getElementById("breakdown-grid");
+          const reviewList = document.getElementById("review-list");
+
+          let selectedCount = 10;
+          let activeQuestions = [];
+          let currentIndex = 0;
+          let score = 0;
+          let userAnswers = [];
+          let answeredCurrent = false;
+
+          function showScreen(target) {
+            startScreen.classList.add("hidden");
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+            target.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+
+          function renderQuestion() {
+            answeredCurrent = false;
+            const item = activeQuestions[currentIndex];
+            const total = activeQuestions.length;
+
+            qCounter.textContent = "Question " + (currentIndex + 1) + " of " + total;
+            categoryBadge.textContent = item.category;
+            liveScore.textContent = "Score: " + score;
+            progressFill.style.width = ((currentIndex / total) * 100) + "%";
+            questionText.textContent = item.q;
+
+            explanationBox.classList.add("hidden");
+            nextBtn.classList.add("hidden");
+            nextBtn.textContent = currentIndex === total - 1 ? "View Royal Verdict" : "Next Question";
+
+            const letters = ["A", "B", "C", "D"];
+            optionsList.innerHTML = "";
+
+            item.options.forEach(function (optText, idx) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "option-btn";
+
+              const letterSpan = document.createElement("span");
+              letterSpan.className = "opt-letter";
+              letterSpan.textContent = letters[idx];
+
+              const textSpan = document.createElement("span");
+              textSpan.className = "opt-text";
+              textSpan.textContent = optText;
+
+              btn.appendChild(letterSpan);
+              btn.appendChild(textSpan);
+              btn.addEventListener("click", function () {
+                handleOptionClick(btn, optText, item);
+              });
+              optionsList.appendChild(btn);
+            });
+          }
+
+          function handleOptionClick(clickedBtn, chosenText, item) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const isCorrect = chosenText === item.correctText;
+            if (isCorrect) {
+              score += 1;
+              clickedBtn.classList.add("correct");
+            } else {
+              clickedBtn.classList.add("wrong");
+            }
+
+            const allBtns = optionsList.querySelectorAll(".option-btn");
+            allBtns.forEach(function (b) {
+              b.disabled = true;
+              const txtEl = b.querySelector(".opt-text");
+              if (txtEl && txtEl.textContent === item.correctText) {
+                b.classList.add("correct");
+              }
+            });
+
+            liveScore.textContent = "Score: " + score;
+            progressFill.style.width = (((currentIndex + 1) / activeQuestions.length) * 100) + "%";
+
+            userAnswers.push({
+              category: item.category,
+              q: item.q,
+              chosen: chosenText,
+              correct: item.correctText,
+              exp: item.exp,
+              isCorrect: isCorrect
+            });
+
+            expText.textContent = item.exp;
+            explanationBox.classList.remove("hidden");
+            nextBtn.classList.remove("hidden");
+          }
+
+          function renderResults() {
+            showScreen(resultScreen);
+            const total = activeQuestions.length;
+            const pct = Math.round((score / total) * 100);
+
+            let verdict = "Heritage Seeker";
+            if (pct >= 90) verdict = "Maharaja of Heritage";
+            else if (pct >= 75) verdict = "Royal Scholar";
+            else if (pct >= 50) verdict = "Heritage Connoisseur";
+
+            verdictTitle.textContent = verdict;
+            scoreCircleNum.textContent = score + "/" + total;
+            scoreCirclePct.textContent = pct + "%";
+
+            const categories = ["GI Foodstuffs", "Indian Heritage", "Quiz Bank"];
+            breakdownGrid.innerHTML = "";
+            categories.forEach(function (cat) {
+              const subset = userAnswers.filter(function (a) { return a.category === cat; });
+              const right = subset.filter(function (a) { return a.isCorrect; }).length;
+
+              const card = document.createElement("div");
+              card.className = "rounded-xl border border-[#D4AF37]/35 bg-[#FAF3E0]/5 p-3 text-center";
+
+              const lbl = document.createElement("div");
+              lbl.className = "font-royal text-xs uppercase tracking-wider text-[#F3D77F]";
+              lbl.textContent = cat;
+
+              const val = document.createElement("div");
+              val.className = "mt-1 text-xl font-bold text-[#FAF3E0]";
+              val.textContent = right + " / " + subset.length;
+
+              card.appendChild(lbl);
+              card.appendChild(val);
+              breakdownGrid.appendChild(card);
+            });
+
+            reviewList.innerHTML = "";
+            userAnswers.forEach(function (entry, i) {
+              const item = document.createElement("div");
+              item.className = "rounded-lg border border-[#D4AF37]/25 bg-[#FAF3E0]/5 p-3 text-sm leading-relaxed border-l-4 " +
+                (entry.isCorrect ? "border-l-emerald-400" : "border-l-red-400");
+
+              const qEl = document.createElement("div");
+              qEl.className = "mb-1 font-semibold text-[#FAF3E0]";
+              qEl.textContent = (i + 1) + ". [" + entry.category + "] " + entry.q;
+              item.appendChild(qEl);
+
+              const ansEl = document.createElement("div");
+              const ansLbl = document.createElement("strong");
+              ansLbl.textContent = "Your Answer: ";
+              const ansVal = document.createElement("span");
+              ansVal.className = entry.isCorrect ? "font-bold text-emerald-400" : "font-bold text-red-400";
+              ansVal.textContent = entry.chosen;
+              ansEl.appendChild(ansLbl);
+              ansEl.appendChild(ansVal);
+              item.appendChild(ansEl);
+
+              if (!entry.isCorrect) {
+                const corrEl = document.createElement("div");
+                const corrLbl = document.createElement("strong");
+                corrLbl.textContent = "Correct Answer: ";
+                const corrVal = document.createElement("span");
+                corrVal.className = "font-bold text-emerald-400";
+                corrVal.textContent = entry.correct;
+                corrEl.appendChild(corrLbl);
+                corrEl.appendChild(corrVal);
+                item.appendChild(corrEl);
+              }
+
+              const expEl = document.createElement("div");
+              expEl.className = "mt-1 italic text-[#D8C8AA]";
+              expEl.textContent = entry.exp;
+              item.appendChild(expEl);
+
+              reviewList.appendChild(item);
+            });
+          }
+
+          function startQuiz() {
+            try {
+              hideError();
+              activeQuestions = buildQuizRound(selectedCount);
+              currentIndex = 0;
+              score = 0;
+              userAnswers = [];
+              answeredCurrent = false;
+              showScreen(quizScreen);
+              renderQuestion();
+            } catch (err) {
+              showError("Unable to start the quiz: " + (err && err.message ? err.message : String(err)));
+            }
+          }
+
+          countPills.forEach(function (pill) {
+            pill.addEventListener("click", function () {
+              countPills.forEach(function (p) {
+                p.classList.remove("selected");
+                p.setAttribute("aria-pressed", "false");
+              });
+              pill.classList.add("selected");
+              pill.setAttribute("aria-pressed", "true");
+              selectedCount = parseInt(pill.getAttribute("data-count"), 10) || 10;
+            });
+          });
+
+          startBtn.addEventListener("click", startQuiz);
+
+          nextBtn.addEventListener("click", function () {
+            if (currentIndex < activeQuestions.length - 1) {
+              currentIndex += 1;
+              renderQuestion();
+            } else {
+              renderResults();
+            }
+          });
+
+          playAgainBtn.addEventListener("click", startQuiz);
+          homeBtn.addEventListener("click", function () {
+            showScreen(startScreen);
+          });
+        } catch (err) {
+          showError("Initialization error: " + (err && err.message ? err.message : String(err)));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
